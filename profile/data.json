@@ -1,13 +1,13 @@
 {
-  "source": "rest+contributions",
-  "authMode": "unauthenticated",
-  "fetchedAt": "2026-12-16T16:53:49.651Z",
+  "source": "graphql",
+  "authMode": "authenticated",
+  "fetchedAt": "2026-12-16T18:54:06.477Z",
   "stale": false,
   "staleFields": [],
   "lastFreshAt": {
-    "stats": "2026-12-16T16:53:49.651Z",
-    "languages": "2026-12-16T16:53:49.651Z",
-    "contributions": "2026-12-16T16:53:49.651Z"
+    "stats": "2026-12-16T18:54:06.477Z",
+    "languages": "2026-12-16T18:54:06.477Z",
+    "contributions": "2026-12-16T18:54:06.477Z"
   },
   "errors": [],
   "user": {
@@ -16,7 +16,7 @@
     "createdAt": "2025-09-07T14:10:46Z"
   },
   "stats": {
-    "totalContributions": 271,
+    "totalContributions": 275,
     "lastYearContributions": 271,
     "publicRepos": 22,
     "followers": 9,
@@ -25,25 +25,25 @@
     "stars": 7
   },
   "languages": {
-    "totalBytes": 20215346,
+    "totalBytes": 20302887,
     "languages": [
       {
         "name": "Python",
         "bytes": 16315390,
-        "percent": 80.7,
-        "squares": 81
+        "percent": 80.4,
+        "squares": 80
       },
       {
         "name": "JavaScript",
-        "bytes": 1960708,
-        "percent": 9.7,
+        "bytes": 2048249,
+        "percent": 10.1,
         "squares": 10
       },
       {
         "name": "Kotlin",
         "bytes": 1107240,
         "percent": 5.5,
-        "squares": 5
+        "squares": 6
       },
       {
         "name": "TypeScript",
