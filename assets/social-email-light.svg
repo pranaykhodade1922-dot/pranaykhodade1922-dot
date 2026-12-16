@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 92" width="208" height="92" role="img" aria-label="Connect on Email: pranaykhodade1922@gmail.com">
+  <title>Email — pranaykhodade1922@gmail.com (light)</title>
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .px-twinkle { animation: pxTwinkle 3.6s ease-in-out infinite; }
+    @keyframes pxTwinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <rect width="208" height="92" rx="14" fill="#F8FAFC"/>
+  <rect x="0.75" y="0.75" width="206.5" height="90.5" rx="13.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  
+    <rect x="14" y="16" width="38" height="38" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <g transform="translate(23, 25) scale(0.8333)"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></g>
+    <text x="62" y="32" fill="#0F172A" font-size="14" font-weight="700" class="sans">Email</text>
+    <text x="62" y="49" fill="#2563EB" font-size="10" font-weight="600" class="mono">CONNECT -&gt;</text>
+    <text x="14" y="76" fill="#475569" font-size="10.2" class="mono">pranaykhodade1922@gmail.com</text>
+    <rect class="px-twinkle" x="176" y="14" width="6" height="6" rx="1.2" fill="#BFDBFE" style="animation-delay:0.00s"/><rect x="185" y="23" width="6" height="6" rx="1.2" fill="#1E3A8A"/>
+  
+</svg>

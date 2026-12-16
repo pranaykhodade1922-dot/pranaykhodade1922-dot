@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 216" width="432" height="216" role="img" aria-label="Vyapaar Saathi: Voice-first AI financial teammate for small merchants with a 7-stage approved loop and integer-paise math.">
+  <title>Vyapaar Saathi (dark)</title>
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .px-twinkle { animation: pxTwinkle 3.6s ease-in-out infinite; }
+    @keyframes pxTwinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <rect width="432" height="216" rx="14" fill="#071426"/>
+  <rect x="0.75" y="0.75" width="430.5" height="214.5" rx="13.5" fill="#0D1B2E" stroke="#1E3A5F" stroke-width="1.2"/>
+  
+    <!-- Top Accent & Pixel Motif -->
+    <rect x="22" y="20" width="28" height="20" rx="5" fill="#3B82F6" fill-opacity="0.16" stroke="#3B82F6" stroke-opacity="0.5"/>
+    <text x="36" y="34" fill="#60A5FA" font-size="10.5" font-weight="700" text-anchor="middle" class="mono">01</text>
+
+    <rect x="58" y="20" width="138.8" height="20" rx="5" fill="#0A1526" stroke="#1E3A5F" stroke-width="0.9"/>
+    <text x="127.4" y="34" fill="#94A3B8" font-size="10" font-weight="600" text-anchor="middle" class="mono">Paytm AI Hackathon</text>
+
+    <rect x="368" y="18" width="6" height="6" rx="1.2" fill="#1E40AF"/><rect x="377" y="18" width="6" height="6" rx="1.2" fill="#2563EB"/><rect class="px-twinkle" x="386" y="18" width="6" height="6" rx="1.2" fill="#3B82F6" style="animation-delay:0.70s"/><rect x="395" y="18" width="6" height="6" rx="1.2" fill="#60A5FA"/><rect x="404" y="18" width="6" height="6" rx="1.2" fill="#93C5FD"/><rect x="368" y="27" width="6" height="6" rx="1.2" fill="#BFDBFE"/><rect x="395" y="27" width="6" height="6" rx="1.2" fill="#172554"/><rect class="px-twinkle" x="404" y="27" width="6" height="6" rx="1.2" fill="#1E40AF" style="animation-delay:1.75s"/><rect class="px-twinkle" x="368" y="36" width="6" height="6" rx="1.2" fill="#2563EB" style="animation-delay:0.70s"/><rect x="377" y="36" width="6" height="6" rx="1.2" fill="#3B82F6"/><rect x="386" y="36" width="6" height="6" rx="1.2" fill="#60A5FA"/><rect class="px-twinkle" x="395" y="36" width="6" height="6" rx="1.2" fill="#93C5FD" style="animation-delay:1.75s"/><rect x="404" y="36" width="6" height="6" rx="1.2" fill="#BFDBFE"/>
+
+    <!-- Project Title & Description -->
+    <text x="22" y="68" fill="#F8FAFC" font-size="19" font-weight="800" class="sans">Vyapaar Saathi</text>
+    <text x="22" y="90" fill="#94A3B8" font-size="12" class="sans">Voice-first AI financial teammate for small merchants</text><text x="22" y="107" fill="#94A3B8" font-size="12" class="sans">with a 7-stage approved loop and integer-paise math.</text>
+
+    <!-- Tech Icons Row -->
+    <g transform="translate(22, 136)">
+        <rect width="73" height="24" rx="6" fill="#0A1526" stroke="#1E3A5F" stroke-width="0.9"/>
+        <g transform="translate(7, 5) scale(0.5833)"><path fill="#3776AB" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></g>
+        <text x="26" y="16" fill="#F8FAFC" font-size="10.5" font-weight="600" class="sans">Python</text>
+      </g><g transform="translate(103, 136)">
+        <rect width="79.5" height="24" rx="6" fill="#0A1526" stroke="#1E3A5F" stroke-width="0.9"/>
+        <g transform="translate(7, 5) scale(0.5833)"><path fill="#5FA04E" d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></g>
+        <text x="26" y="16" fill="#F8FAFC" font-size="10.5" font-weight="600" class="sans">Node.js</text>
+      </g><g transform="translate(190.5, 136)">
+        <rect width="92.5" height="24" rx="6" fill="#0A1526" stroke="#1E3A5F" stroke-width="0.9"/>
+        <g transform="translate(7, 5) scale(0.5833)"><path fill="#3B82F6" d="M7.5 7l-4.5 5 4.5 5 1.4-1.4L5.8 12l3.1-3.6L7.5 7zm9 0l-1.4 1.4 3.1 3.6-3.1 3.6 1.4 1.4 4.5-5-4.5-5zM13.5 5l-3 14h-1.8l3-14h1.8z"/></g>
+        <text x="26" y="16" fill="#F8FAFC" font-size="10.5" font-weight="600" class="sans">REST APIs</text>
+      </g>
+
+    <!-- Footer Link Bar -->
+    <line x1="22" y1="174" x2="410" y2="174" stroke="#1E3A5F" stroke-width="0.9"/>
+    <rect x="22" y="188" width="6" height="6" rx="1.2" fill="#3B82F6"/>
+    <text x="34" y="195" fill="#60A5FA" font-size="11" font-weight="600" class="mono">Hackathon Build · Profile</text>
+    <text x="410" y="195" fill="#60A5FA" font-size="12" font-weight="700" text-anchor="end" class="mono">-&gt;</text>
+  
+</svg>

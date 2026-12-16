@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 278" width="880" height="278" role="img" aria-label="About Me Git Commit Timeline showing init, learn, build, contribute, and next milestones.">
+  <title>About Me — Git Commit Timeline (dark)</title>
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .px-twinkle { animation: pxTwinkle 3.6s ease-in-out infinite; }
+    @keyframes pxTwinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <rect width="880" height="278" rx="14" fill="#071426"/>
+  <rect x="0.75" y="0.75" width="878.5" height="276.5" rx="13.5" fill="#0D1B2E" stroke="#1E3A5F" stroke-width="1.2"/>
+  
+    <!-- Terminal Header -->
+    <rect x="1" y="1" width="878" height="42" rx="13" fill="#0A1526"/>
+    <rect x="1" y="30" width="878" height="13" fill="#0A1526"/>
+    <line x1="1" y1="43" x2="879" y2="43" stroke="#1E3A5F" stroke-width="1"/>
+    <circle cx="24" cy="22" r="5" fill="#EF4444" fill-opacity="0.85"/>
+    <circle cx="42" cy="22" r="5" fill="#F59E0B" fill-opacity="0.85"/>
+    <circle cx="60" cy="22" r="5" fill="#10B981" fill-opacity="0.85"/>
+    <text x="80" y="26" fill="#94A3B8" font-size="11.5" font-weight="600" class="mono">pranay@github:~/profile — git log --oneline --graph</text>
+    <rect x="780" y="11" width="76" height="22" rx="6" fill="#3B82F6" fill-opacity="0.15" stroke="#3B82F6" stroke-opacity="0.45"/>
+    <rect x="790" y="19" width="6" height="6" rx="1.2" fill="#60A5FA"/>
+    <text x="802" y="26" fill="#60A5FA" font-size="10.5" font-weight="700" class="mono">main</text>
+
+    <!-- Commit Rail -->
+    <line x1="46" y1="74" x2="46" y2="234" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.55"/>
+    
+        <rect x="41" y="69" width="10" height="10" rx="2.5" fill="#3B82F6" stroke="#0D1B2E" stroke-width="1.5"/>
+        <text x="68" y="78" fill="#475569" font-size="11.5" class="mono">a1c0de1</text>
+        <rect x="138" y="64" width="51.6" height="20" rx="5" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="0.9"/>
+        <text x="163.8" y="78" fill="#3B82F6" font-size="11" font-weight="700" text-anchor="middle" class="mono">[init]</text>
+        <text x="213.6" y="78" fill="#F8FAFC" font-size="13.5" font-weight="500" class="sans">Started my journey in Computer Science.</text>
+      
+        <rect x="41" y="109" width="10" height="10" rx="2.5" fill="#3B82F6" stroke="#0D1B2E" stroke-width="1.5"/>
+        <text x="68" y="118" fill="#475569" font-size="11.5" class="mono">b4f92a3</text>
+        <rect x="138" y="104" width="59" height="20" rx="5" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="0.9"/>
+        <text x="167.5" y="118" fill="#3B82F6" font-size="11" font-weight="700" text-anchor="middle" class="mono">[learn]</text>
+        <text x="221" y="118" fill="#F8FAFC" font-size="13.5" font-weight="500" class="sans">Exploring full-stack development and AI.</text>
+      
+        <rect x="41" y="149" width="10" height="10" rx="2.5" fill="#3B82F6" stroke="#0D1B2E" stroke-width="1.5"/>
+        <text x="68" y="158" fill="#475569" font-size="11.5" class="mono">c7e31d8</text>
+        <rect x="138" y="144" width="59" height="20" rx="5" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="0.9"/>
+        <text x="167.5" y="158" fill="#3B82F6" font-size="11" font-weight="700" text-anchor="middle" class="mono">[build]</text>
+        <text x="221" y="158" fill="#F8FAFC" font-size="13.5" font-weight="500" class="sans">Building practical applications and developer tools.</text>
+      
+        <rect x="41" y="189" width="10" height="10" rx="2.5" fill="#3B82F6" stroke="#0D1B2E" stroke-width="1.5"/>
+        <text x="68" y="198" fill="#475569" font-size="11.5" class="mono">d9a04f2</text>
+        <rect x="138" y="184" width="96" height="20" rx="5" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="0.9"/>
+        <text x="186" y="198" fill="#3B82F6" font-size="11" font-weight="700" text-anchor="middle" class="mono">[contribute]</text>
+        <text x="258" y="198" fill="#F8FAFC" font-size="13.5" font-weight="500" class="sans">Exploring open source and hackathons.</text>
+      
+        <rect class="px-twinkle" x="38" y="226" width="16" height="16" rx="4" fill="#3B82F6" fill-opacity="0.24"/>
+           <rect x="41" y="229" width="10" height="10" rx="2.5" fill="#60A5FA" stroke="#0D1B2E" stroke-width="1.5"/>
+        <text x="68" y="238" fill="#475569" font-size="11.5" class="mono">e2f88b0</text>
+        <rect x="138" y="224" width="51.6" height="20" rx="5" fill="#3B82F6" fill-opacity="0.14" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="0.9"/>
+        <text x="163.8" y="238" fill="#60A5FA" font-size="11" font-weight="700" text-anchor="middle" class="mono">[next]</text>
+        <text x="213.6" y="238" fill="#F8FAFC" font-size="13.5" font-weight="500" class="sans">Learning, building, and improving every day.</text>
+      
+  
+</svg>

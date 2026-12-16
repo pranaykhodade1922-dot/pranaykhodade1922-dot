@@ -1,0 +1,170 @@
+{
+  "identity": {
+    "displayName": "PRANAY KHODADE",
+    "username": "pranaykhodade1922-dot",
+    "degree": "Computer Science & Data Science Student",
+    "role": "Full-Stack Developer | AI Enthusiast | Builder",
+    "tagline": "Building Products. Exploring AI. Turning Ideas Into Reality.",
+    "location": "Pune, India",
+    "githubUrl": "https://github.com/pranaykhodade1922-dot",
+    "linkedinUrl": "https://linkedin.com/in/pranay-khodade/",
+    "instagramUrl": "https://www.instagram.com/_official_pranay_45_/",
+    "email": "pranaykhodade1922@gmail.com"
+  },
+  "portrait": {
+    "sourcePhoto": "assets/profile-photo.webp",
+    "webpPhoto": "assets/profile-photo.webp",
+    "gridSize": 96
+  },
+  "github": {
+    "username": "pranaykhodade1922-dot",
+    "excludeForks": true
+  },
+  "commits": [
+    {
+      "hash": "a1c0de1",
+      "tag": "init",
+      "message": "Started my journey in Computer Science."
+    },
+    {
+      "hash": "b4f92a3",
+      "tag": "learn",
+      "message": "Exploring full-stack development and AI."
+    },
+    {
+      "hash": "c7e31d8",
+      "tag": "build",
+      "message": "Building practical applications and developer tools."
+    },
+    {
+      "hash": "d9a04f2",
+      "tag": "contribute",
+      "message": "Exploring open source and hackathons."
+    },
+    {
+      "hash": "e2f88b0",
+      "tag": "next",
+      "message": "Learning, building, and improving every day."
+    }
+  ],
+  "techStack": [
+    { "name": "HTML", "icon": "html5", "category": "Markup" },
+    { "name": "CSS", "icon": "css", "category": "Styling" },
+    { "name": "JavaScript", "icon": "javascript", "category": "Language" },
+    { "name": "TypeScript", "icon": "typescript", "category": "Language" },
+    { "name": "React", "icon": "react", "category": "Frontend" },
+    { "name": "Node.js", "icon": "nodedotjs", "category": "Runtime" },
+    { "name": "Python", "icon": "python", "category": "AI / Backend" },
+    { "name": "Firebase", "icon": "firebase", "category": "Platform" },
+    { "name": "Firestore", "icon": "firestore", "category": "Database" },
+    { "name": "Git", "icon": "git", "category": "VCS" },
+    { "name": "GitHub", "icon": "github", "category": "Collaboration" },
+    { "name": "REST APIs", "icon": "restapi", "category": "Architecture" }
+  ],
+  "projects": [
+    {
+      "slug": "vyapaar-saathi",
+      "index": "01",
+      "name": "Vyapaar Saathi",
+      "badge": "Paytm AI Hackathon",
+      "description": "Voice-first AI financial teammate for small merchants with a 7-stage approved loop and integer-paise math.",
+      "tech": ["python", "nodedotjs", "restapi"],
+      "techLabels": ["Python", "Node.js", "REST APIs"],
+      "link": "https://github.com/pranaykhodade1922-dot",
+      "linkLabel": "Hackathon Build · Profile"
+    },
+    {
+      "slug": "trustguard",
+      "index": "02",
+      "name": "TrustGuard AI",
+      "badge": "AI Security",
+      "description": "Pre-send security checkpoint detecting PII and social-engineering risk with safe redactions and audit logs.",
+      "tech": ["react", "nodedotjs", "supabase"],
+      "techLabels": ["React", "Node.js", "Supabase"],
+      "link": "https://github.com/pranaykhodade1922-dot/TrustGuard",
+      "linkLabel": "github.com/pranaykhodade1922-dot/TrustGuard"
+    },
+    {
+      "slug": "razorguard",
+      "index": "03",
+      "name": "RazorGuard-AI",
+      "badge": "Razorpay Buildathon",
+      "description": "Collusion & payment fraud intelligence platform combining graph topology, rules, and explainable ML.",
+      "tech": ["python", "react", "firebase"],
+      "techLabels": ["Python", "React", "Firebase"],
+      "link": "https://github.com/pranaykhodade1922-dot/RazorGuard-AI-Merchant-Customer-Collusion-Detector",
+      "linkLabel": "github.com/.../RazorGuard-AI"
+    },
+    {
+      "slug": "campuskhulasa",
+      "index": "04",
+      "name": "CampusKhulasa",
+      "badge": "Live Platform",
+      "description": "Verified student transparency platform connecting prospective families and students for 1-on-1 campus conversations.",
+      "tech": ["react", "tailwindcss", "vercel"],
+      "techLabels": ["React", "Tailwind", "Vercel"],
+      "link": "https://campuskhulasa-waitlist.vercel.app/",
+      "linkLabel": "campuskhulasa-waitlist.vercel.app"
+    }
+  ],
+  "socials": [
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "handle": "@pranaykhodade1922-dot",
+      "url": "https://github.com/pranaykhodade1922-dot",
+      "icon": "github"
+    },
+    {
+      "slug": "linkedin",
+      "name": "LinkedIn",
+      "handle": "in/pranay-khodade",
+      "url": "https://linkedin.com/in/pranay-khodade/",
+      "icon": "linkedin"
+    },
+    {
+      "slug": "instagram",
+      "name": "Instagram",
+      "handle": "@_official_pranay_45_",
+      "url": "https://www.instagram.com/_official_pranay_45_/",
+      "icon": "instagram"
+    },
+    {
+      "slug": "email",
+      "name": "Email",
+      "handle": "pranaykhodade1922@gmail.com",
+      "url": "mailto:pranaykhodade1922@gmail.com",
+      "icon": "gmail"
+    }
+  ],
+  "themes": {
+    "dark": {
+      "bg": "#071426",
+      "card": "#0D1B2E",
+      "cardInner": "#0A1526",
+      "border": "#1E3A5F",
+      "borderAccent": "#3B82F6",
+      "primary": "#3B82F6",
+      "bright": "#60A5FA",
+      "text": "#F8FAFC",
+      "muted": "#94A3B8",
+      "subtle": "#475569",
+      "pixelEmpty": "#11223A",
+      "blues": ["#172554", "#1E40AF", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#BFDBFE"]
+    },
+    "light": {
+      "bg": "#F8FAFC",
+      "card": "#FFFFFF",
+      "cardInner": "#F1F5F9",
+      "border": "#CBD5E1",
+      "borderAccent": "#3B82F6",
+      "primary": "#3B82F6",
+      "bright": "#2563EB",
+      "text": "#0F172A",
+      "muted": "#475569",
+      "subtle": "#64748B",
+      "pixelEmpty": "#E2E8F0",
+      "blues": ["#1E3A8A", "#1D4ED8", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#BFDBFE"]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 92" width="208" height="92" role="img" aria-label="Connect on LinkedIn: in/pranay-khodade">
+  <title>LinkedIn — in/pranay-khodade (light)</title>
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .px-twinkle { animation: pxTwinkle 3.6s ease-in-out infinite; }
+    @keyframes pxTwinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <rect width="208" height="92" rx="14" fill="#F8FAFC"/>
+  <rect x="0.75" y="0.75" width="206.5" height="90.5" rx="13.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  
+    <rect x="14" y="16" width="38" height="38" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <g transform="translate(23, 25) scale(0.8333)"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></g>
+    <text x="62" y="32" fill="#0F172A" font-size="14" font-weight="700" class="sans">LinkedIn</text>
+    <text x="62" y="49" fill="#2563EB" font-size="10" font-weight="600" class="mono">CONNECT -&gt;</text>
+    <text x="14" y="76" fill="#475569" font-size="10.2" class="mono">in/pranay-khodade</text>
+    <rect x="176" y="14" width="6" height="6" rx="1.2" fill="#2563EB"/><rect class="px-twinkle" x="185" y="14" width="6" height="6" rx="1.2" fill="#3B82F6" style="animation-delay:0.35s"/><rect class="px-twinkle" x="176" y="23" width="6" height="6" rx="1.2" fill="#60A5FA" style="animation-delay:0.35s"/><rect x="185" y="23" width="6" height="6" rx="1.2" fill="#93C5FD"/>
+  
+</svg>

@@ -1,0 +1,28 @@
+{
+  "name": "pranaykhodade1922-dot",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Animated pixel-grid GitHub profile portfolio for Pranay Khodade",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "node profile/preview.mjs",
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs",
+    "validate": "node profile/validate.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pranaykhodade1922-dot/pranaykhodade1922-dot.git"
+  },
+  "author": "Pranay Khodade",
+  "license": "MIT",
+  "dependencies": {
+    "js-yaml": "^4.1.1",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.17.0"
+  }
+}

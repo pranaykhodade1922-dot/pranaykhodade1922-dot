@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240" role="img" aria-label="Total Contributions: 271, Public Repositories: 22, Followers: 9, Pull Requests: 4, Issues: 0, Stars Earned: 7">
+  <title>GitHub Statistics (light)</title>
+  <style>
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .px-twinkle { animation: pxTwinkle 3.6s ease-in-out infinite; }
+    @keyframes pxTwinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+  <rect width="880" height="240" rx="14" fill="#F8FAFC"/>
+  <rect x="0.75" y="0.75" width="878.5" height="238.5" rx="13.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  
+    <text x="24" y="34" fill="#0F172A" font-size="13" font-weight="700" letter-spacing="0.9" class="mono">GITHUB STATISTICS // LIVE API SNAPSHOT</text>
+    <text x="24" y="49" fill="#475569" font-size="11" class="sans">Authentic metrics fetched via GitHub API (rest+contributions)</text>
+    <text x="856" y="34" fill="#2563EB" font-size="10.5" font-weight="600" text-anchor="end" class="mono">SYNC: 2026-12-16</text>
+    
+        <g transform="translate(24, 64)">
+          <rect width="268" height="74" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+          <rect x="0" y="14" width="3.5" height="46" rx="1.75" fill="#2563EB"/>
+          <text x="16" y="24" fill="#475569" font-size="11" font-weight="600" class="sans">Total Contributions</text>
+          <text x="16" y="50" fill="#0F172A" font-size="23" font-weight="800" class="mono">271</text>
+          <text x="16" y="64" fill="#64748B" font-size="9.5" class="mono">Last 12 months (public)</text>
+          <rect class="px-twinkle" x="228" y="18" width="6" height="6" rx="1.2" fill="#1E3A8A" style="animation-delay:0.00s"/><rect x="237" y="18" width="6" height="6" rx="1.2" fill="#1D4ED8"/><rect x="246" y="18" width="6" height="6" rx="1.2" fill="#2563EB"/><rect x="228" y="27" width="6" height="6" rx="1.2" fill="#3B82F6"/><rect x="237" y="27" width="6" height="6" rx="1.2" fill="#60A5FA"/><rect class="px-twinkle" x="246" y="27" width="6" height="6" rx="1.2" fill="#93C5FD" style="animation-delay:1.05s"/><rect x="228" y="36" width="6" height="6" rx="1.2" fill="#BFDBFE"/>
+        </g>
+      
+        <g transform="translate(306, 64)">
+          <rect width="268" height="74" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+          <rect x="0" y="14" width="3.5" height="46" rx="1.75" fill="#3B82F6"/>
+          <text x="16" y="24" fill="#475569" font-size="11" font-weight="600" class="sans">Public Repositories</text>
+          <text x="16" y="50" fill="#0F172A" font-size="23" font-weight="800" class="mono">22</text>
+          <text x="16" y="64" fill="#64748B" font-size="9.5" class="mono">Active GitHub repos</text>
+          <rect x="228" y="18" width="6" height="6" rx="1.2" fill="#2563EB"/><rect class="px-twinkle" x="237" y="18" width="6" height="6" rx="1.2" fill="#3B82F6" style="animation-delay:0.35s"/><rect x="246" y="18" width="6" height="6" rx="1.2" fill="#60A5FA"/><rect class="px-twinkle" x="228" y="27" width="6" height="6" rx="1.2" fill="#93C5FD" style="animation-delay:0.35s"/><rect x="237" y="27" width="6" height="6" rx="1.2" fill="#BFDBFE"/><rect x="237" y="36" width="6" height="6" rx="1.2" fill="#1E3A8A"/><rect class="px-twinkle" x="246" y="36" width="6" height="6" rx="1.2" fill="#1D4ED8" style="animation-delay:1.40s"/>
+        </g>
+      
+        <g transform="translate(588, 64)">
+          <rect width="268" height="74" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+          <rect x="0" y="14" width="3.5" height="46" rx="1.75" fill="#60A5FA"/>
+          <text x="16" y="24" fill="#475569" font-size="11" font-weight="600" class="sans">Followers</text>
+          <text x="16" y="50" fill="#0F172A" font-size="23" font-weight="800" class="mono">9</text>
+          <text x="16" y="64" fill="#64748B" font-size="9.5" class="mono">Community reach</text>
+          <rect x="228" y="18" width="6" height="6" rx="1.2" fill="#60A5FA"/><rect x="237" y="18" width="6" height="6" rx="1.2" fill="#93C5FD"/><rect class="px-twinkle" x="246" y="18" width="6" height="6" rx="1.2" fill="#BFDBFE" style="animation-delay:0.70s"/><rect x="246" y="27" width="6" height="6" rx="1.2" fill="#1E3A8A"/><rect class="px-twinkle" x="228" y="36" width="6" height="6" rx="1.2" fill="#1D4ED8" style="animation-delay:0.70s"/><rect x="237" y="36" width="6" height="6" rx="1.2" fill="#2563EB"/><rect x="246" y="36" width="6" height="6" rx="1.2" fill="#3B82F6"/>
+        </g>
+      
+        <g transform="translate(24, 152)">
+          <rect width="268" height="74" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+          <rect x="0" y="14" width="3.5" height="46" rx="1.75" fill="#93C5FD"/>
+          <text x="16" y="24" fill="#475569" font-size="11" font-weight="600" class="sans">Pull Requests</text>
+          <text x="16" y="50" fill="#0F172A" font-size="23" font-weight="800" class="mono">4</text>
+          <text x="16" y="64" fill="#64748B" font-size="9.5" class="mono">Authored PRs</text>
+          <rect class="px-twinkle" x="228" y="18" width="6" height="6" rx="1.2" fill="#BFDBFE" style="animation-delay:0.00s"/><rect x="228" y="27" width="6" height="6" rx="1.2" fill="#1E3A8A"/><rect x="237" y="27" width="6" height="6" rx="1.2" fill="#1D4ED8"/><rect class="px-twinkle" x="246" y="27" width="6" height="6" rx="1.2" fill="#2563EB" style="animation-delay:1.05s"/><rect x="228" y="36" width="6" height="6" rx="1.2" fill="#3B82F6"/><rect class="px-twinkle" x="237" y="36" width="6" height="6" rx="1.2" fill="#60A5FA" style="animation-delay:1.05s"/><rect x="246" y="36" width="6" height="6" rx="1.2" fill="#93C5FD"/>
+        </g>
+      
+        <g transform="translate(306, 152)">
+          <rect width="268" height="74" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+          <rect x="0" y="14" width="3.5" height="46" rx="1.75" fill="#BFDBFE"/>
+          <text x="16" y="24" fill="#475569" font-size="11" font-weight="600" class="sans">Issues</text>
+          <text x="16" y="50" fill="#0F172A" font-size="23" font-weight="800" class="mono">0</text>
+          <text x="16" y="64" fill="#64748B" font-size="9.5" class="mono">Authored issues</text>
+          <rect class="px-twinkle" x="237" y="18" width="6" height="6" rx="1.2" fill="#1E3A8A" style="animation-delay:0.35s"/><rect x="246" y="18" width="6" height="6" rx="1.2" fill="#1D4ED8"/><rect class="px-twinkle" x="228" y="27" width="6" height="6" rx="1.2" fill="#2563EB" style="animation-delay:0.35s"/><rect x="237" y="27" width="6" height="6" rx="1.2" fill="#3B82F6"/><rect x="246" y="27" width="6" height="6" rx="1.2" fill="#60A5FA"/><rect x="228" y="36" width="6" height="6" rx="1.2" fill="#93C5FD"/><rect x="237" y="36" width="6" height="6" rx="1.2" fill="#BFDBFE"/>
+        </g>
+      
+        <g transform="translate(588, 152)">
+          <rect width="268" height="74" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+          <rect x="0" y="14" width="3.5" height="46" rx="1.75" fill="#1E3A8A"/>
+          <text x="16" y="24" fill="#475569" font-size="11" font-weight="600" class="sans">Stars Earned</text>
+          <text x="16" y="50" fill="#0F172A" font-size="23" font-weight="800" class="mono">7</text>
+          <text x="16" y="64" fill="#64748B" font-size="9.5" class="mono">Across public repos</text>
+          <rect x="228" y="18" width="6" height="6" rx="1.2" fill="#1D4ED8"/><rect x="237" y="18" width="6" height="6" rx="1.2" fill="#2563EB"/><rect class="px-twinkle" x="246" y="18" width="6" height="6" rx="1.2" fill="#3B82F6" style="animation-delay:0.70s"/><rect x="228" y="27" width="6" height="6" rx="1.2" fill="#60A5FA"/><rect class="px-twinkle" x="237" y="27" width="6" height="6" rx="1.2" fill="#93C5FD" style="animation-delay:0.70s"/><rect x="246" y="27" width="6" height="6" rx="1.2" fill="#BFDBFE"/><rect x="246" y="36" width="6" height="6" rx="1.2" fill="#1E3A8A"/>
+        </g>
+      
+  
+</svg>
