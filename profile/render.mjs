@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  NAME_GLYPHS,
   buildPortraitData,
   getPortraitAnimationCss,
   renderAnimatedPortraitGroup,
@@ -51,6 +52,7 @@ export function renderHeaderSvg({ config, portrait, theme, themeName, stage = 'l
   const height = 336;
   const { identity } = config;
   const isDark = themeName === 'dark';
+  const t = typeof stage === 'number' ? stage : null;
 
   const portraitBlock = renderAnimatedPortraitGroup({
     portrait,
@@ -79,69 +81,103 @@ export function renderHeaderSvg({ config, portrait, theme, themeName, stage = 'l
     }
   }
 
-  // Per-letter staggered reveal for "PRANAY KHODADE"
-  const nameGlyphs = [
-    { ch: 'P', dx: 0, accent: true },
-    { ch: 'R', dx: 27 },
-    { ch: 'A', dx: 55 },
-    { ch: 'N', dx: 85 },
-    { ch: 'A', dx: 117 },
-    { ch: 'Y', dx: 146 },
-    { ch: ' ', dx: 172 },
-    { ch: 'K', dx: 187, accent: true },
-    { ch: 'H', dx: 215 },
-    { ch: 'O', dx: 247 },
-    { ch: 'D', dx: 280 },
-    { ch: 'A', dx: 311 },
-    { ch: 'D', dx: 341 },
-    { ch: 'E', dx: 372 },
-  ];
-
+  // Synchronized PRANAY KHODADE pixel-construction + vector settle (3-4 seconds: 0.9s -> 4.7s)
   const nameBaseX = 330;
   const nameBaseY = 114;
-  const nameLetters = nameGlyphs
-    .map((g, idx) => {
-      if (g.ch === ' ') return '';
-      const x = nameBaseX + g.dx;
-      const delay = 1.0 + idx * 0.055;
-      const fill = g.accent ? (isDark ? '#FFFFFF' : '#0F172A') : theme.text;
-      const filterAttr = g.accent ? ' filter="url(#edge-blue)"' : '';
+  const NAME_VECTORS = [
+    [-38, -26], [42, -24], [-34, 28], [36, 26],
+    [0, -36], [0, 36], [-48, 0], [48, 0],
+    [-26, -32], [28, -32], [-28, 32], [28, 32],
+  ];
+  const letterFlyStart = (li) => 0.85 + li * 0.21; // 0.85s .. 3.37s
+  const letterTextStart = (li) => 1.85 + li * 0.21; // 1.85s .. 4.37s
+
+  // Initial scattered blue & white particles around the name area (0.2s -> 1.4s)
+  const nameInitParticles = Array.from({ length: 14 }, (_, i) => {
+    const ix = nameBaseX + 14 + ((i * 29) % 380);
+    const iy = nameBaseY - 30 + ((i * 17) % 38);
+    const col = i % 3 === 0 ? (isDark ? '#F8FAFC' : '#1E3A8A') : i % 2 === 0 ? '#60A5FA' : '#3B82F6';
+    const del = (0.15 + i * 0.05).toFixed(2);
+    if (stage === 'live') {
+      return `<rect class="n-init" x="${ix}" y="${iy}" width="3.5" height="3.5" rx="0.8" fill="${col}" style="animation-delay:${del}s"/>`;
+    }
+    const ip = (t - Number.parseFloat(del)) / 1.3;
+    if (ip < 0 || ip >= 1) return '';
+    const op = ip < 0.25 ? ip / 0.25 : ip < 0.7 ? 0.85 : 0.85 * (1 - (ip - 0.7) / 0.3);
+    return `<rect x="${ix}" y="${iy}" width="3.5" height="3.5" rx="0.8" fill="${col}" fill-opacity="${op.toFixed(2)}"/>`;
+  }).join('');
+
+  // Every letter of PRANAY KHODADE assembled from sampled 3.2x3.2px square pixels
+  const namePixelRects = (portrait.namePixels || [])
+    .map((p, idx) => {
+      const x = (nameBaseX + p.lx).toFixed(1);
+      const y = (nameBaseY + p.ly).toFixed(1);
+      const vecIdx = idx % NAME_VECTORS.length;
+      const [dx, dy] = NAME_VECTORS[vecIdx];
+      const li = p.letterIdx;
+      const isWhite = (idx + li) % 4 === 0;
+      const col = isWhite ? (isDark ? '#F8FAFC' : '#0F172A') : idx % 2 === 0 ? '#60A5FA' : '#3B82F6';
 
       if (stage === 'live') {
-        return `<text class="name-char" x="${x}" y="${nameBaseY}" fill="${fill}" font-size="38" font-weight="800" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"${filterAttr} style="animation-delay:${delay.toFixed(2)}s">${g.ch}</text>`;
+        return `<rect class="np-fly nv${vecIdx} nd${li}" x="${x}" y="${y}" width="3.2" height="3.2" rx="0.7" fill="${col}"/>`;
       }
-      const t = stage === 't0' ? 0.05 : stage === 'mid' ? 1.15 : stage === 'name-mid' ? 1.48 : 3.0;
-      const p = Math.max(0, Math.min(1, (t - delay) / 0.36));
-      const ty = ((1 - p) * 8).toFixed(2);
-      return `<text x="${x}" y="${nameBaseY}" fill="${fill}" fill-opacity="${p.toFixed(2)}" transform="translate(0, ${ty})" font-size="38" font-weight="800" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"${p > 0.8 ? filterAttr : ''}>${g.ch}</text>`;
+      const flyDelay = letterFlyStart(li);
+      const fp = (t - flyDelay) / 1.45;
+      if (fp < 0 || fp >= 1) return '';
+      const moveP = Math.min(1, fp / 0.56);
+      const eased = 1 - Math.pow(1 - moveP, 3);
+      const cx = Number.parseFloat(x) + dx * (1 - eased);
+      const cy = Number.parseFloat(y) + dy * (1 - eased);
+      const op = fp < 0.16 ? fp / 0.16 : fp < 0.68 ? 0.95 : 0.95 * (1 - (fp - 0.68) / 0.32);
+      return `<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="3.2" height="3.2" rx="0.7" fill="${col}" fill-opacity="${op.toFixed(2)}"/>`;
     })
     .join('');
 
-  // Traveling blue light sweep & pixel trail over name band
-  let nameEffects = '';
+  // Crisp final vector letters settling in staggered sequence right as pixel assembly completes
+  let nonSpaceIdx = -1;
+  const nameLetters = NAME_GLYPHS.map((g) => {
+    if (g.ch === ' ') return '';
+    nonSpaceIdx += 1;
+    const li = nonSpaceIdx;
+    const x = nameBaseX + g.dx;
+    const delay = letterTextStart(li);
+    const fill = g.accent ? (isDark ? '#FFFFFF' : '#0F172A') : theme.text;
+    const filterAttr = g.accent ? ' filter="url(#edge-blue)"' : '';
+
+    if (stage === 'live') {
+      return `<text class="name-char" x="${x}" y="${nameBaseY}" fill="${fill}" font-size="38" font-weight="800" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"${filterAttr} style="animation-delay:${delay.toFixed(2)}s">${g.ch}</text>`;
+    }
+    const p = Math.max(0, Math.min(1, (t - delay) / 0.42));
+    if (p <= 0.01) return '';
+    return `<text x="${x}" y="${nameBaseY}" fill="${fill}" fill-opacity="${p.toFixed(2)}" font-size="38" font-weight="800" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"${p > 0.85 ? filterAttr : ''}>${g.ch}</text>`;
+  }).join('');
+
+  // Subtle blue light sweep across the completed text (4.75s -> 5.75s)
+  let nameSweep = '';
   if (stage === 'live') {
-    nameEffects = `
+    nameSweep = `
       <g clip-path="url(#name-band-clip)">
-        <rect class="name-sweep" x="280" y="74" width="64" height="50" fill="url(#blue-sweep)"/>
-      </g>
-      <g class="name-pixels">
-        <rect x="330" y="84" width="5" height="5" rx="1" fill="#60A5FA"/>
-        <rect x="338" y="96" width="4" height="4" rx="1" fill="#3B82F6"/>
-        <rect x="333" y="109" width="4" height="4" rx="1" fill="#F8FAFC"/>
+        <rect class="name-sweep" x="280" y="74" width="68" height="50" fill="url(#blue-sweep)"/>
       </g>
     `;
-  } else if (stage === 'name-mid') {
-    nameEffects = `
+  } else if (t !== null && t >= 4.75 && t <= 5.75) {
+    const sp = (t - 4.75) / 1.0;
+    const sx = 280 + sp * 480;
+    const sOp = Math.sin(sp * Math.PI) * 0.9;
+    nameSweep = `
       <g clip-path="url(#name-band-clip)">
-        <rect x="525" y="74" width="64" height="50" fill="url(#blue-sweep)" fill-opacity="0.85"/>
-      </g>
-      <g>
-        <rect x="546" y="84" width="5" height="5" rx="1" fill="#60A5FA" fill-opacity="0.9"/>
-        <rect x="556" y="96" width="4" height="4" rx="1" fill="#3B82F6" fill-opacity="0.9"/>
-        <rect x="549" y="109" width="4" height="4" rx="1" fill="#F8FAFC" fill-opacity="0.85"/>
+        <rect x="${sx.toFixed(1)}" y="74" width="68" height="50" fill="url(#blue-sweep)" fill-opacity="${sOp.toFixed(2)}"/>
       </g>
     `;
   }
+
+  const nameCssRules =
+    stage === 'live'
+      ? [
+          ...NAME_VECTORS.map(([dx, dy], i) => `.nv${i}{--ndx:${dx}px;--ndy:${dy}px}`),
+          ...Array.from({ length: 13 }, (_, li) => `.nd${li}{animation-delay:${letterFlyStart(li).toFixed(2)}s}`),
+        ].join('')
+      : '';
 
   const ghIconColor = theme.text;
   const liIconColor = '#0A66C2';
@@ -150,7 +186,7 @@ export function renderHeaderSvg({ config, portrait, theme, themeName, stage = 'l
     <defs>
       <linearGradient id="blue-sweep" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#3B82F6" stop-opacity="0"/>
-        <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.45"/>
+        <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.5"/>
         <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
       </linearGradient>
       <clipPath id="name-band-clip">
@@ -165,19 +201,19 @@ export function renderHeaderSvg({ config, portrait, theme, themeName, stage = 'l
     ${portraitBlock}
 
     <!-- RIGHT: Developer Identity & Links -->
-    <!-- Handle Pill -->
     <g transform="translate(330, 32)">
       <rect width="224" height="26" rx="6" fill="${theme.cardInner}" stroke="${theme.border}" stroke-width="1"/>
       <rect class="px-twinkle" x="10" y="9" width="8" height="8" rx="1.6" fill="${theme.primary}"/>
       <text x="26" y="17" fill="${theme.bright}" font-size="11" font-weight="600" class="mono">@${escapeXml(identity.username)}</text>
     </g>
 
-    <!-- Top-right pixel matrix -->
     <g>${matrixCells.join('')}</g>
 
-    <!-- Animated Name: PRANAY KHODADE -->
+    <!-- Pixel-Constructed Name: PRANAY KHODADE -->
+    <g>${nameInitParticles}</g>
     <g>${nameLetters}</g>
-    ${nameEffects}
+    <g>${namePixelRects}</g>
+    ${nameSweep}
     <rect x="330" y="126" width="128" height="3" rx="1.5" fill="${theme.primary}" class="accent-bar"/>
     <rect x="464" y="126" width="14" height="3" rx="1.5" fill="${theme.bright}" class="px-twinkle"/>
     <rect x="484" y="126" width="5" height="3" rx="1.5" fill="${theme.bright}" class="px-twinkle" style="animation-delay:0.5s"/>
@@ -215,29 +251,42 @@ export function renderHeaderSvg({ config, portrait, theme, themeName, stage = 'l
       stage === 'live'
         ? `
       ${getPortraitAnimationCss()}
-      .name-char { opacity: 1; transform: translateY(0px); animation: letterIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
-      .name-sweep { opacity: 0; animation: blueSweep 0.95s ease-in-out 0.85s both; }
-      .name-pixels { opacity: 0; animation: pixelTrail 1.15s linear 0.95s both; }
-      .accent-bar { animation: barPulse 4.2s ease-in-out infinite; }
-      @keyframes letterIn {
-        0% { opacity: 0; transform: translateY(8px); }
-        100% { opacity: 1; transform: translateY(0px); }
+      ${nameCssRules}
+      .n-init { opacity: 0; transform-box: fill-box; transform-origin: center; animation: nInitDrift 1.3s ease-out both; }
+      .np-fly { opacity: 0; transform-box: fill-box; transform-origin: center; animation: namePixAssemble 1.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+      .name-char { opacity: 1; animation: letterSettle 0.42s ease-out both; }
+      .name-sweep { opacity: 0; animation: blueSweep 1.0s ease-in-out 4.75s both; }
+      .accent-bar { animation: barPulse 4.2s ease-in-out 5.4s infinite; }
+      @keyframes nInitDrift {
+        0% { opacity: 0; transform: scale(0.6); }
+        30% { opacity: 0.9; transform: scale(1); }
+        100% { opacity: 0; }
+      }
+      @keyframes namePixAssemble {
+        0% { opacity: 0; transform: translate(var(--ndx), var(--ndy)) scale(0.7); }
+        18% { opacity: 0.95; }
+        56% { opacity: 0.98; transform: translate(0px, 0px) scale(1); }
+        76% { opacity: 0.85; transform: translate(0px, 0px) scale(1); }
+        100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
+      }
+      @keyframes letterSettle {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
       }
       @keyframes blueSweep {
         0% { opacity: 0; transform: translateX(0px); }
         25% { opacity: 0.95; }
         80% { opacity: 0.85; }
-        100% { opacity: 0; transform: translateX(460px); }
-      }
-      @keyframes pixelTrail {
-        0% { opacity: 0; transform: translateX(0px); }
-        15% { opacity: 0.95; }
-        85% { opacity: 0.85; }
-        100% { opacity: 0; transform: translateX(390px); }
+        100% { opacity: 0; transform: translateX(480px); }
       }
       @keyframes barPulse {
         0%, 100% { opacity: 0.78; }
         50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .p-init, .p-fly, .p-accent, .n-init, .np-fly, .name-sweep { opacity: 0 !important; }
+        .pm-t, .p-seal, .name-char { opacity: 1 !important; transform: none !important; }
+        .p-outline { stroke-dashoffset: 0 !important; stroke-opacity: 0.88 !important; }
       }
     `
         : '',

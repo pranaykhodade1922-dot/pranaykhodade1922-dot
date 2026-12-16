@@ -61,14 +61,14 @@ async function runValidation() {
     check(Boolean(buf && buf.length > 0), `Rasterizable SVG: ${rel} (${(Buffer.byteLength(raw) / 1024).toFixed(1)} KB)`, `Failed to rasterize ${rel}`);
   }
 
-  // 3. Verify animated natural-color portrait uses embedded real photo & 12x12 mask reveal
+  // 3. Verify animated natural-color portrait uses embedded real photo & 24x24 dense mask reveal
   const portraitSvg = await fs.readFile(path.join(ROOT_DIR, 'assets/pixel-portrait.svg'), 'utf8');
-  const maskTileCount = (portraitSvg.match(/class="m-tile"/g) || []).length;
+  const maskTileCount = (portraitSvg.match(/class="pm-t /g) || []).length;
   check(
     portraitSvg.includes('data:image/jpeg;base64,') &&
       portraitSvg.includes('<mask id=') &&
-      maskTileCount >= 144,
-    `Natural-color portrait & 12x12 reveal mask verified (${maskTileCount} mask tiles)`,
+      maskTileCount >= 576,
+    `Natural-color portrait & 24x24 dense reveal mask verified (${maskTileCount} mask tiles)`,
     `Portrait validation failed (hasPhoto=${portraitSvg.includes('data:image/jpeg;base64,')}, maskTiles=${maskTileCount})`
   );
 

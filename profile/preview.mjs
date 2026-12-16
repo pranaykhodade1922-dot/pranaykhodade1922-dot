@@ -17,7 +17,7 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
 };
 
-function buildPreviewHtml(theme = 'dark') {
+function buildPreviewHtml(theme = 'dark', cacheBust = Date.now()) {
   const isDark = theme !== 'light';
   const bg = isDark ? '#0D1117' : '#FFFFFF';
   const fg = isDark ? '#E2E8F0' : '#0F172A';
@@ -46,13 +46,14 @@ function buildPreviewHtml(theme = 'dark') {
   <div class="toolbar">
     <strong>GitHub README Local Preview (${suffix.toUpperCase()})</strong>
     <div>
+      <a class="btn" href="/?theme=${suffix}&t=${cacheBust}">Replay Animation</a>
       <a class="btn" href="/?theme=${other}">Switch to ${other}</a>
       <a class="btn" href="/rerender">Re-render SVGs</a>
       <a class="btn" href="/assets/pixel-portrait.svg" target="_blank">Portrait SVG</a>
     </div>
   </div>
   <main class="container">
-    <img src="/assets/header-${suffix}.svg" alt="Header" />
+    <img src="/assets/header-${suffix}.svg?t=${cacheBust}" alt="Header" />
     <img src="/assets/about-timeline-${suffix}.svg" alt="About Timeline" />
     <img src="/assets/tech-stack-${suffix}.svg" alt="Tech Stack" />
     <img src="/assets/github-stats-${suffix}.svg" alt="GitHub Stats" />
