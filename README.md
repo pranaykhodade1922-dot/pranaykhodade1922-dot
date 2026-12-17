@@ -101,7 +101,7 @@
       </a>
     </td>
     <td width="50%" align="center" valign="top">
-      <a href="https://campuskhulasa-waitlist.vercel.app/">
+      <a href="https://campuskhulasa.vercel.app/">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/project-campuskhulasa-dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="assets/project-campuskhulasa-light.svg" />
