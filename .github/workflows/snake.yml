@@ -1,13 +1,8 @@
 name: Generate Contribution Snake
 
 on:
-  schedule:
-    # Run everyday at midnight UTC
-    - cron: "0 0 * * *"
+  # Manual-only until the generated snake is intentionally displayed in README.md.
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: write
