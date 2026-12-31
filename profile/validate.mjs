@@ -50,7 +50,7 @@ async function runValidation() {
 
     check(raw.startsWith('<svg ') && raw.trimEnd().endsWith('</svg>'), `Valid SVG root: ${rel}`, `Malformed SVG root in ${rel}`);
     check(raw.includes('role="img"') && raw.includes('<title') && (raw.includes('aria-label=') || raw.includes('aria-labelledby=')), `Accessible metadata: ${rel}`, `Missing accessibility attributes in ${rel}`);
-    check(raw.includes('prefers-reduced-motion: reduce'), `Reduced-motion fallback: ${rel}`, `Missing reduced-motion fallback in ${rel}`);
+    check(!raw.includes('<animate') || raw.includes('prefers-reduced-motion: reduce'), `Reduced-motion fallback or static SVG: ${rel}`, `Missing reduced-motion fallback in ${rel}`);
     check(!/\b(undefined|NaN)\b/.test(raw), `No undefined/NaN leaks: ${rel}`, `Found undefined/NaN in ${rel}`);
 
     // Rasterize with sharp to guarantee librsvg/GitHub SVG compatibility
