@@ -222,11 +222,12 @@ export function renderHeaderSvg({ config, portrait, theme, themeName, stage = 'l
     <text x="330" y="156" fill="${theme.bright}" font-size="14.5" font-weight="700" class="sans">${escapeXml(identity.degree)}</text>
     <text x="330" y="178" fill="${theme.muted}" font-size="13" font-weight="500" class="sans">${escapeXml(identity.role)}</text>
 
-    <!-- Tagline Card -->
-    <rect x="330" y="196" width="524" height="54" rx="10" fill="${theme.cardInner}" stroke="${theme.border}" stroke-width="1"/>
-    <rect x="330" y="196" width="4" height="54" rx="2" fill="${theme.primary}"/>
-    <text x="348" y="217" fill="${theme.muted}" font-size="10" font-weight="600" letter-spacing="0.9" class="mono">TAGLINE //</text>
-    <text x="348" y="237" fill="${theme.text}" font-size="13.5" font-weight="600" class="sans">${escapeXml(identity.tagline)}</text>
+    <!-- Terminal Focus Panel -->
+    <rect x="330" y="190" width="524" height="66" rx="10" fill="${theme.cardInner}" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="330" y="190" width="4" height="66" rx="2" fill="${theme.primary}"/>
+    <text x="348" y="211" fill="${theme.muted}" font-size="10" font-weight="600" letter-spacing="0.9" class="mono">TERMINAL // CURRENT FOCUS</text>
+    <text x="348" y="231" fill="${theme.bright}" font-size="12.5" font-weight="700" class="mono">&gt; focus: SDE + AI Engineering</text>
+    <text x="348" y="247" fill="${theme.text}" font-size="12.5" font-weight="600" class="mono">&gt; status: Open to internships</text>
 
     <!-- GitHub & LinkedIn Links -->
     <g transform="translate(330, 268)">
