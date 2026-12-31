@@ -37,7 +37,7 @@ async function runValidation() {
 
   // 2. Verify all README asset references exist & have dark/light pairs
   const assetRefs = Array.from(readme.matchAll(/(?:src|srcset)="(assets\/[^"]+)"/g), (m) => m[1]);
-  const uniqueAssets = [...new Set(assetRefs)].filter((rel) => /\\.svg$/i.test(rel));
+  const uniqueAssets = [...new Set(assetRefs)].filter((rel) => rel.toLowerCase().endsWith(".svg"));
   check(uniqueAssets.length >= 12, `README references ${uniqueAssets.length} visual assets`, `Expected at least 12 visual assets, got ${uniqueAssets.length}`);
 
   const allExpectedSvgs = new Set(uniqueAssets);
