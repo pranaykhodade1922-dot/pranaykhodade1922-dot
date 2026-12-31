@@ -66,11 +66,11 @@ export async function buildNamePixelData() {
 }
 
 /**
- * Prepares the natural-color cropped portrait JPEG (~19 KB) plus a sampled 24x24
- * natural-color pixel grid (576 cells) from the high-resolution original photograph
+ * Prepares a compact natural-color portrait JPEG plus a configurable sampled pixel grid
+ * from the high-resolution original photograph
  * so hundreds of real-colored pixels can visibly fly in and assemble the face.
  */
-export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto }) {
+export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto, gridSize = 16 }) {
   const srcPath = path.resolve(rootDir, sourcePhoto);
   const webpPath = path.resolve(rootDir, webpPhoto);
 
@@ -99,12 +99,12 @@ export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto }) {
 
   const jpegBuf = await croppedPipeline
     .clone()
-    .resize(380, 380, { kernel: sharp.kernel.lanczos3 })
-    .jpeg({ quality: 88, mozjpeg: true })
+    .resize(276, 276, { kernel: sharp.kernel.lanczos3 })
+    .jpeg({ quality: 80, mozjpeg: true })
     .toBuffer();
 
-  // Sample 24x24 natural RGB grid directly from the cropped original photograph
-  const gridDim = 24;
+  // Sample the configured natural RGB grid directly from the cropped original photograph
+  const gridDim = Math.max(8, Math.min(32, Number(gridSize) || 16));
   const { data: gridRaw } = await croppedPipeline
     .clone()
     .resize(gridDim, gridDim, { kernel: sharp.kernel.lanczos3 })
@@ -125,8 +125,8 @@ export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto }) {
   const namePixels = await buildNamePixelData();
 
   return {
-    width: 380,
-    height: 380,
+    width: 276,
+    height: 276,
     dataUri: `data:image/jpeg;base64,${jpegBuf.toString('base64')}`,
     byteLength: jpegBuf.length,
     gridDim,
@@ -159,7 +159,7 @@ function delayTime(bucket) {
 }
 
 /**
- * Generates CSS rules for 576 mask tiles, ~320 flying pixels, initial scattered particles,
+ * Generates CSS rules for 256 mask tiles, ~320 flying pixels, initial scattered particles,
  * seal transition, and post-completion subtle electric-blue glow.
  */
 export function getPortraitAnimationCss() {
@@ -225,7 +225,7 @@ export function getPortraitAnimationCss() {
 }
 
 function buildPortraitLayers({ portrait, size, stage = 'live' }) {
-  const n = portrait.gridDim; // 24
+  const n = portrait.gridDim; // configured portrait sampling grid
   const tileSize = size / n;
   const center = (n - 1) / 2;
   const maxDist = Math.hypot(center, center);

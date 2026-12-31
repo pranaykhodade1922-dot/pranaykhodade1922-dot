@@ -61,18 +61,32 @@ async function runValidation() {
     check(Boolean(buf && buf.length > 0), `Rasterizable SVG: ${rel} (${(Buffer.byteLength(raw) / 1024).toFixed(1)} KB)`, `Failed to rasterize ${rel}`);
   }
 
-  // 3. Verify animated natural-color portrait uses embedded real photo & 24x24 dense mask reveal
+  // 3. Verify generated hero assets stay within a practical size budget.
+  const heroStat = await fs.stat(path.join(ROOT_DIR, 'assets/header-dark.svg')).catch(() => null);
+  check(
+    Boolean(heroStat && heroStat.size <= 90 * 1024),
+    heroStat ? `Hero SVG size within 90 KB budget (${(heroStat.size / 1024).toFixed(1)} KB)` : 'Hero SVG size unavailable',
+    heroStat ? `Hero SVG exceeds 90 KB budget (${(heroStat.size / 1024).toFixed(1)} KB)` : 'Missing generated hero SVG'
+  );
+  check(
+    !readme.includes('campuskhulasa-waitlist.vercel.app') &&
+      !readme.includes('live waitlist'),
+    'README contains no stale CampusKhulasa waitlist references',
+    'Stale CampusKhulasa waitlist reference remains in README'
+  );
+
+  // 4. Verify animated natural-color portrait uses embedded real photo & 16x16 optimized mask reveal
   const portraitSvg = await fs.readFile(path.join(ROOT_DIR, 'assets/pixel-portrait.svg'), 'utf8');
   const maskTileCount = (portraitSvg.match(/class="pm-t /g) || []).length;
   check(
     portraitSvg.includes('data:image/jpeg;base64,') &&
       portraitSvg.includes('<mask id=') &&
-      maskTileCount >= 576,
-    `Natural-color portrait & 24x24 dense reveal mask verified (${maskTileCount} mask tiles)`,
+      maskTileCount >= 256,
+    `Natural-color portrait & 16x16 optimized reveal mask verified (${maskTileCount} mask tiles)`,
     `Portrait validation failed (hasPhoto=${portraitSvg.includes('data:image/jpeg;base64,')}, maskTiles=${maskTileCount})`
   );
 
-  // 4. Verify data.json auth/staleness metadata & language 100-square rule
+  // 5. Verify data.json auth/staleness metadata & language 100-square rule
   check(
     ['authenticated', 'unauthenticated', 'invalid_token'].includes(data.authMode),
     `Valid authMode recorded: ${data.authMode}`,
@@ -86,14 +100,14 @@ async function runValidation() {
     passes.push('Language data empty (rate-limited fallback rendered cleanly as Unavailable)');
   }
 
-  // 5. Verify GitHub Actions workflow YAML
+  // 6. Verify GitHub Actions workflow YAML
   const wfPath = path.join(ROOT_DIR, '.github/workflows/profile-cards.yml');
   const wfRaw = await fs.readFile(wfPath, 'utf8');
   const wfParsed = parseYaml(wfRaw);
   check(Boolean(wfParsed?.on?.schedule && wfParsed?.jobs?.['update-cards']), 'Workflow YAML valid with daily schedule', 'Invalid profile-cards.yml structure');
   check(!/ghp_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+/.test(wfRaw), 'No hardcoded tokens in workflow', 'Potential hardcoded token detected in workflow');
 
-  // 6. Verify README section order A -> I
+  // 7. Verify README section order A -> I
   const markers = [
     'assets/header-dark.svg',
     'assets/about-timeline-dark.svg',

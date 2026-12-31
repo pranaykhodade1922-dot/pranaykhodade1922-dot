@@ -60,15 +60,14 @@ function buildPreviewHtml(theme = 'dark', cacheBust = Date.now()) {
     <img src="/assets/languages-${suffix}.svg" alt="Languages" />
     <img src="/assets/streak-${suffix}.svg" alt="Contribution Streak" />
     <div class="grid-2">
-      <a href="https://github.com/pranaykhodade1922-dot"><img src="/assets/project-vyapaar-saathi-${suffix}.svg" alt="Vyapaar Saathi" /></a>
+      <div><img src="/assets/project-vyapaar-saathi-${suffix}.svg" alt="Vyapaar Saathi — private hackathon build" /></div>
       <a href="https://github.com/pranaykhodade1922-dot/TrustGuard"><img src="/assets/project-trustguard-${suffix}.svg" alt="TrustGuard AI" /></a>
       <a href="https://github.com/pranaykhodade1922-dot/RazorGuard-AI-Merchant-Customer-Collusion-Detector"><img src="/assets/project-razorguard-${suffix}.svg" alt="RazorGuard-AI" /></a>
-      <a href="https://campuskhulasa-waitlist.vercel.app/"><img src="/assets/project-campuskhulasa-${suffix}.svg" alt="CampusKhulasa" /></a>
+      <a href="https://campuskhulasa.vercel.app/"><img src="/assets/project-campuskhulasa-${suffix}.svg" alt="CampusKhulasa" /></a>
     </div>
-    <div class="grid-4">
+    <div class="grid-2">
       <a href="https://github.com/pranaykhodade1922-dot"><img src="/assets/social-github-${suffix}.svg" alt="GitHub" /></a>
       <a href="https://linkedin.com/in/pranay-khodade/"><img src="/assets/social-linkedin-${suffix}.svg" alt="LinkedIn" /></a>
-      <a href="https://www.instagram.com/_official_pranay_45_/"><img src="/assets/social-instagram-${suffix}.svg" alt="Instagram" /></a>
       <a href="mailto:pranaykhodade1922@gmail.com"><img src="/assets/social-email-${suffix}.svg" alt="Email" /></a>
     </div>
     <img src="/assets/footer-${suffix}.svg" alt="Footer" />

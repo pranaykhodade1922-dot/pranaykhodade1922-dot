@@ -26,6 +26,9 @@ export function formatShortDate(isoDate) {
 
 const SIMPLE_ICON_MAP = {
   html5: simpleIcons.siHtml5,
+  cplusplus: simpleIcons.siCplusplus,
+  nextdotjs: simpleIcons.siNextdotjs,
+  sqlite: simpleIcons.siSqlite,
   css: simpleIcons.siCss,
   javascript: simpleIcons.siJavascript,
   typescript: simpleIcons.siTypescript,
