@@ -99,8 +99,8 @@ export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto }) {
 
   const jpegBuf = await croppedPipeline
     .clone()
-    .resize(380, 380, { kernel: sharp.kernel.lanczos3 })
-    .jpeg({ quality: 88, mozjpeg: true })
+    .resize(276, 276, { kernel: sharp.kernel.lanczos3 })
+    .jpeg({ quality: 80, mozjpeg: true })
     .toBuffer();
 
   // Sample 24x24 natural RGB grid directly from the cropped original photograph
@@ -125,8 +125,8 @@ export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto }) {
   const namePixels = await buildNamePixelData();
 
   return {
-    width: 380,
-    height: 380,
+    width: 276,
+    height: 276,
     dataUri: `data:image/jpeg;base64,${jpegBuf.toString('base64')}`,
     byteLength: jpegBuf.length,
     gridDim,
