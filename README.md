@@ -30,7 +30,7 @@ I'm a computer science student focused on building useful software and AI-enable
   <img src="assets/portfolio-journey-dark.svg" alt="Engineering workflow covering learning, building, applying AI and open-source contributions." width="100%" />
 </picture>
 
-## Selected Projects
+## Selected Work
 
 <div align="center">
 <table>
@@ -99,7 +99,7 @@ A voice-first AI financial assistant concept for small merchants and everyday bo
 </table>
 </div>
 
-## Open-Source Contributions
+## Open-Source Engineering
 
 I contribute by investigating existing code, identifying root causes and implementing focused fixes or features. Selected **merged pull requests**:
 
@@ -114,7 +114,7 @@ I contribute by investigating existing code, identifying root causes and impleme
 
 [View all my pull requests](https://github.com/pulls?q=is%3Apr+author%3Apranaykhodade1922-dot)
 
-## Technical Skills
+## Technology Toolkit
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-toolkit-dark.svg" />
@@ -158,7 +158,7 @@ I contribute by investigating existing code, identifying root causes and impleme
 
 </details>
 
-## Contact
+## Let's Connect
 
 I'm always interested in thoughtful engineering conversations, useful products and open-source collaboration.
 
