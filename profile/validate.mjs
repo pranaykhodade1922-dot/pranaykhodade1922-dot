@@ -67,8 +67,8 @@ async function runValidation() {
   check(
     portraitSvg.includes('data:image/jpeg;base64,') &&
       portraitSvg.includes('<mask id=') &&
-      maskTileCount >= 576,
-    `Natural-color portrait & 24x24 dense reveal mask verified (${maskTileCount} mask tiles)`,
+      maskTileCount >= 256,
+    `Natural-color portrait & 16x16 optimized reveal mask verified (${maskTileCount} mask tiles)`,
     `Portrait validation failed (hasPhoto=${portraitSvg.includes('data:image/jpeg;base64,')}, maskTiles=${maskTileCount})`
   );
 
