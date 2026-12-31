@@ -118,7 +118,7 @@ async function runValidation() {
     '## 03 / Open-Source Engineering',
     '## 04 / Technology',
     '## 05 / GitHub Activity',
-    '## Let\'s Connect',
+    '## 06 / Connect',
     'assets/portfolio-footer-dark.svg',
   ];
   let lastIdx = -1;
