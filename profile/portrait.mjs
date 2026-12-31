@@ -66,8 +66,8 @@ export async function buildNamePixelData() {
 }
 
 /**
- * Prepares the natural-color cropped portrait JPEG (~19 KB) plus a sampled 24x24
- * natural-color pixel grid (576 cells) from the high-resolution original photograph
+ * Prepares the natural-color cropped portrait JPEG (~19 KB) plus a sampled 16x16
+ * natural-color pixel grid (256 cells) from the high-resolution original photograph
  * so hundreds of real-colored pixels can visibly fly in and assemble the face.
  */
 export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto }) {
@@ -104,7 +104,7 @@ export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto }) {
     .toBuffer();
 
   // Sample 24x24 natural RGB grid directly from the cropped original photograph
-  const gridDim = 24;
+  const gridDim = 16;
   const { data: gridRaw } = await croppedPipeline
     .clone()
     .resize(gridDim, gridDim, { kernel: sharp.kernel.lanczos3 })
@@ -159,7 +159,7 @@ function delayTime(bucket) {
 }
 
 /**
- * Generates CSS rules for 576 mask tiles, ~320 flying pixels, initial scattered particles,
+ * Generates CSS rules for 256 mask tiles, ~320 flying pixels, initial scattered particles,
  * seal transition, and post-completion subtle electric-blue glow.
  */
 export function getPortraitAnimationCss() {
