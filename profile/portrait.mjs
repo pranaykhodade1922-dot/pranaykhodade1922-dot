@@ -66,8 +66,8 @@ export async function buildNamePixelData() {
 }
 
 /**
- * Prepares the natural-color cropped portrait JPEG (~19 KB) plus a sampled 16x16
- * natural-color pixel grid (256 cells) from the high-resolution original photograph
+ * Prepares a compact natural-color portrait JPEG plus a configurable sampled pixel grid
+ * from the high-resolution original photograph
  * so hundreds of real-colored pixels can visibly fly in and assemble the face.
  */
 export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto, gridSize = 16 }) {
@@ -103,7 +103,7 @@ export async function buildPortraitData({ rootDir, sourcePhoto, webpPhoto, gridS
     .jpeg({ quality: 80, mozjpeg: true })
     .toBuffer();
 
-  // Sample 24x24 natural RGB grid directly from the cropped original photograph
+  // Sample the configured natural RGB grid directly from the cropped original photograph
   const gridDim = Math.max(8, Math.min(32, Number(gridSize) || 16));
   const { data: gridRaw } = await croppedPipeline
     .clone()
