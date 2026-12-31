@@ -1,0 +1,55 @@
+name: Validate Profile Portfolio
+
+on:
+  pull_request:
+    paths:
+      - "README.md"
+      - "assets/portfolio-*.svg"
+      - "profile/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/profile-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "README.md"
+      - "assets/portfolio-*.svg"
+      - "profile/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/profile-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate profile data and SVG assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_GH_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          node profile/fetch.mjs
+          node profile/render.mjs
+
+      - name: Validate portfolio assets and README
+        run: npm run validate

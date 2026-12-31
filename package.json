@@ -2,7 +2,7 @@
   "name": "pranaykhodade1922-dot",
   "version": "2.0.0",
   "private": true,
-  "description": "Animated pixel-grid GitHub profile portfolio for Pranay Khodade",
+  "description": "Animated, theme-aware developer portfolio README for Pranay Khodade",
   "type": "module",
   "engines": {
     "node": ">=20.9.0"

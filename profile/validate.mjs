@@ -38,9 +38,9 @@ async function runValidation() {
   // 2. Verify all README asset references exist & have dark/light pairs
   const assetRefs = Array.from(readme.matchAll(/(?:src|srcset)="(assets\/[^"]+)"/g), (m) => m[1]);
   const uniqueAssets = [...new Set(assetRefs)];
-  check(uniqueAssets.length >= 28, `README references ${uniqueAssets.length} SVG assets`, `Expected >= 28 SVG references in README, got ${uniqueAssets.length}`);
+  check(uniqueAssets.length >= 12, `README references ${uniqueAssets.length} visual assets`, `Expected at least 12 visual assets, got ${uniqueAssets.length}`);
 
-  const allExpectedSvgs = new Set(['assets/pixel-portrait.svg', 'assets/pixel-portrait-dark.svg', 'assets/pixel-portrait-light.svg', ...uniqueAssets]);
+  const allExpectedSvgs = new Set(uniqueAssets);
 
   for (const rel of allExpectedSvgs) {
     const abs = path.join(ROOT_DIR, rel);
@@ -49,8 +49,8 @@ async function runValidation() {
     if (!raw) continue;
 
     check(raw.startsWith('<svg ') && raw.trimEnd().endsWith('</svg>'), `Valid SVG root: ${rel}`, `Malformed SVG root in ${rel}`);
-    check(raw.includes('role="img"') && raw.includes('<title>') && raw.includes('aria-label='), `Accessible metadata: ${rel}`, `Missing accessibility attributes in ${rel}`);
-    check(raw.includes('prefers-reduced-motion: reduce'), `Reduced-motion fallback: ${rel}`, `Missing reduced-motion fallback in ${rel}`);
+    check(raw.includes('role="img"') && raw.includes('<title') && (raw.includes('aria-label=') || raw.includes('aria-labelledby=')), `Accessible metadata: ${rel}`, `Missing accessibility attributes in ${rel}`);
+    check(!raw.includes('<animate') || raw.includes('prefers-reduced-motion: reduce'), `Reduced-motion fallback or static SVG: ${rel}`, `Missing reduced-motion fallback in ${rel}`);
     check(!/\b(undefined|NaN)\b/.test(raw), `No undefined/NaN leaks: ${rel}`, `Found undefined/NaN in ${rel}`);
 
     // Rasterize with sharp to guarantee librsvg/GitHub SVG compatibility
@@ -61,8 +61,8 @@ async function runValidation() {
     check(Boolean(buf && buf.length > 0), `Rasterizable SVG: ${rel} (${(Buffer.byteLength(raw) / 1024).toFixed(1)} KB)`, `Failed to rasterize ${rel}`);
   }
 
-  // 3. Verify generated hero assets stay within a practical size budget.
-  const heroStat = await fs.stat(path.join(ROOT_DIR, 'assets/header-dark.svg')).catch(() => null);
+  // 3. Verify the new animated hero stays within a practical size budget.
+  const heroStat = await fs.stat(path.join(ROOT_DIR, 'assets/portfolio-hero-dark.svg')).catch(() => null);
   check(
     Boolean(heroStat && heroStat.size <= 90 * 1024),
     heroStat ? `Hero SVG size within 90 KB budget (${(heroStat.size / 1024).toFixed(1)} KB)` : 'Hero SVG size unavailable',
@@ -70,9 +70,10 @@ async function runValidation() {
   );
   check(
     !readme.includes('campuskhulasa-waitlist.vercel.app') &&
-      !readme.includes('live waitlist'),
-    'README contains no stale CampusKhulasa waitlist references',
-    'Stale CampusKhulasa waitlist reference remains in README'
+      !readme.includes('assets/header-dark.svg') &&
+      !readme.includes('assets/project-campuskhulasa-dark.svg'),
+    'README uses the new visual system and current CampusKhulasa link',
+    'Legacy visual assets or stale CampusKhulasa reference remain in README'
   );
 
   // 4. Verify animated natural-color portrait uses embedded real photo & 16x16 optimized mask reveal
@@ -107,17 +108,18 @@ async function runValidation() {
   check(Boolean(wfParsed?.on?.schedule && wfParsed?.jobs?.['update-cards']), 'Workflow YAML valid with daily schedule', 'Invalid profile-cards.yml structure');
   check(!/ghp_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+/.test(wfRaw), 'No hardcoded tokens in workflow', 'Potential hardcoded token detected in workflow');
 
-  // 7. Verify README section order A -> I
+  // 7. Verify the new portfolio section order.
   const markers = [
-    'assets/header-dark.svg',
-    'assets/about-timeline-dark.svg',
-    'assets/tech-stack-dark.svg',
-    'assets/github-stats-dark.svg',
-    'assets/languages-dark.svg',
-    'assets/streak-dark.svg',
-    'assets/project-vyapaar-saathi-dark.svg',
-    'assets/social-github-dark.svg',
-    'assets/footer-dark.svg',
+    'assets/portfolio-hero-dark.svg',
+    '## About',
+    'assets/portfolio-journey-dark.svg',
+    '## Selected Work',
+    'assets/portfolio-project-campuskhulasa-dark.svg',
+    '## Open-Source Engineering',
+    '## Technology Toolkit',
+    '## GitHub Activity',
+    '## Let\'s Connect',
+    'assets/portfolio-footer-dark.svg',
   ];
   let lastIdx = -1;
   let orderOk = true;

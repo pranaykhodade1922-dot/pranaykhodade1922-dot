@@ -19,61 +19,27 @@ const MIME_TYPES = {
 
 function buildPreviewHtml(theme = 'dark', cacheBust = Date.now()) {
   const isDark = theme !== 'light';
-  const bg = isDark ? '#0D1117' : '#FFFFFF';
-  const fg = isDark ? '#E2E8F0' : '#0F172A';
-  const border = isDark ? '#1E3A5F' : '#CBD5E1';
+  const bg = isDark ? '#07111F' : '#F4F7FB';
+  const fg = isDark ? '#F4F8FC' : '#142338';
+  const border = isDark ? '#203B55' : '#D5E0EB';
   const suffix = isDark ? 'dark' : 'light';
   const other = isDark ? 'light' : 'dark';
-
-  return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pranay Khodade — GitHub Profile Preview (${suffix})</title>
-  <style>
-    body { margin: 0; padding: 24px; background: ${bg}; color: ${fg}; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    .toolbar { max-width: 880px; margin: 0 auto 20px; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border: 1px solid ${border}; border-radius: 10px; }
-    .btn { color: #3B82F6; text-decoration: none; font-weight: 600; font-size: 14px; margin-left: 14px; }
-    .container { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    img { width: 100%; height: auto; display: block; border-radius: 12px; }
-    @media (max-width: 720px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
-  </style>
-</head>
-<body>
-  <div class="toolbar">
-    <strong>GitHub README Local Preview (${suffix.toUpperCase()})</strong>
-    <div>
-      <a class="btn" href="/?theme=${suffix}&t=${cacheBust}">Replay Animation</a>
-      <a class="btn" href="/?theme=${other}">Switch to ${other}</a>
-      <a class="btn" href="/rerender">Re-render SVGs</a>
-      <a class="btn" href="/assets/pixel-portrait.svg" target="_blank">Portrait SVG</a>
-    </div>
-  </div>
-  <main class="container">
-    <img src="/assets/header-${suffix}.svg?t=${cacheBust}" alt="Header" />
-    <img src="/assets/about-timeline-${suffix}.svg" alt="About Timeline" />
-    <img src="/assets/tech-stack-${suffix}.svg" alt="Tech Stack" />
-    <img src="/assets/github-stats-${suffix}.svg" alt="GitHub Stats" />
-    <img src="/assets/languages-${suffix}.svg" alt="Languages" />
-    <img src="/assets/streak-${suffix}.svg" alt="Contribution Streak" />
-    <div class="grid-2">
-      <div><img src="/assets/project-vyapaar-saathi-${suffix}.svg" alt="Vyapaar Saathi — private hackathon build" /></div>
-      <a href="https://github.com/pranaykhodade1922-dot/TrustGuard"><img src="/assets/project-trustguard-${suffix}.svg" alt="TrustGuard AI" /></a>
-      <a href="https://github.com/pranaykhodade1922-dot/RazorGuard-AI-Merchant-Customer-Collusion-Detector"><img src="/assets/project-razorguard-${suffix}.svg" alt="RazorGuard-AI" /></a>
-      <a href="https://campuskhulasa.vercel.app/"><img src="/assets/project-campuskhulasa-${suffix}.svg" alt="CampusKhulasa" /></a>
-    </div>
-    <div class="grid-2">
-      <a href="https://github.com/pranaykhodade1922-dot"><img src="/assets/social-github-${suffix}.svg" alt="GitHub" /></a>
-      <a href="https://linkedin.com/in/pranay-khodade/"><img src="/assets/social-linkedin-${suffix}.svg" alt="LinkedIn" /></a>
-      <a href="mailto:pranaykhodade1922@gmail.com"><img src="/assets/social-email-${suffix}.svg" alt="Email" /></a>
-    </div>
-    <img src="/assets/footer-${suffix}.svg" alt="Footer" />
-  </main>
-</body>
-</html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Pranay Khodade — Portfolio Preview</title><style>
+  *{box-sizing:border-box}body{margin:0;padding:24px;background:${bg};color:${fg};font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.toolbar,.container{max-width:1000px;margin:0 auto}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;margin-bottom:20px;border:1px solid ${border};border-radius:12px}.btn{color:#3989d8;text-decoration:none;font-size:13px;font-weight:650;margin-left:12px}.container{display:flex;flex-direction:column;gap:18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}img{display:block;width:100%;height:auto;border-radius:16px}.label{font-size:12px;letter-spacing:2px;color:#168a78;font-weight:800;margin:8px 0}.copy{line-height:1.65;color:${fg}}@media(max-width:680px){body{padding:10px}.toolbar{align-items:flex-start;flex-direction:column}.btn{margin:0 10px 0 0}.grid{grid-template-columns:1fr}}
+  </style></head><body><div class="toolbar"><strong>Portfolio Preview · ${suffix.toUpperCase()}</strong><nav><a class="btn" href="/?theme=${suffix}&t=${cacheBust}">Replay</a><a class="btn" href="/?theme=${other}">Switch theme</a><a class="btn" href="/rerender">Refresh data</a></nav></div><main class="container">
+  <img src="/assets/portfolio-hero-${suffix}.svg?t=${cacheBust}" alt="Animated portfolio hero"/>
+  <section class="copy"><div class="label">ABOUT</div><h2>Build useful things. Learn deeply. Ship thoughtfully.</h2><p>Software development · AI engineering · Full-stack product work</p></section>
+  <img src="/assets/portfolio-journey-${suffix}.svg" alt="Engineering journey"/>
+  <section><div class="label">SELECTED WORK</div><div class="grid">
+    <img src="/assets/portfolio-project-campuskhulasa-${suffix}.svg" alt="CampusKhulasa"/>
+    <img src="/assets/portfolio-project-trustguard-${suffix}.svg" alt="TrustGuard AI"/>
+    <img src="/assets/portfolio-project-razorguard-${suffix}.svg" alt="RazorGuard AI"/>
+    <img src="/assets/portfolio-project-vyapaar-saathi-${suffix}.svg" alt="Vyapaar Saathi"/>
+  </div></section>
+  <section><div class="label">TECHNOLOGY TOOLKIT</div><img src="/assets/portfolio-toolkit-${suffix}.svg" alt="Technology toolkit"/></section>
+  <section><div class="label">GITHUB ACTIVITY</div><img src="/assets/github-stats-${suffix}.svg" alt="GitHub statistics"/><img src="/assets/streak-${suffix}.svg" alt="Contribution streak"/></section>
+  <img src="/assets/portfolio-footer-${suffix}.svg" alt="Contact footer"/>
+  </main></body></html>`;
 }
 
 const port = Number.parseInt(process.env.PORT || '4173', 10);
