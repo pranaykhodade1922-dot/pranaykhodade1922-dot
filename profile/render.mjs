@@ -900,6 +900,7 @@ export async function renderAllAssets() {
     rootDir: ROOT_DIR,
     sourcePhoto: config.portrait.sourcePhoto,
     webpPhoto: config.portrait.webpPhoto,
+    gridSize: config.portrait.gridSize,
   });
 
   const assetsDir = path.join(ROOT_DIR, 'assets');
