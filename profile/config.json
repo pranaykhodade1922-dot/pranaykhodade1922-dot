@@ -2,19 +2,18 @@
   "identity": {
     "displayName": "PRANAY KHODADE",
     "username": "pranaykhodade1922-dot",
-    "degree": "Computer Science & Data Science Student",
-    "role": "Full-Stack Developer | AI Enthusiast | Builder",
-    "tagline": "Building Products. Exploring AI. Turning Ideas Into Reality.",
+    "degree": "2nd-Year B.Tech CSE (Data Science)",
+    "role": "SDE & AI Engineering | Full-Stack Developer",
+    "tagline": "Building practical software and AI-powered products.",
     "location": "Pune, India",
     "githubUrl": "https://github.com/pranaykhodade1922-dot",
     "linkedinUrl": "https://linkedin.com/in/pranay-khodade/",
-    "instagramUrl": "https://www.instagram.com/_official_pranay_45_/",
     "email": "pranaykhodade1922@gmail.com"
   },
   "portrait": {
     "sourcePhoto": "assets/profile-photo.webp",
     "webpPhoto": "assets/profile-photo.webp",
-    "gridSize": 96
+    "gridSize": 16
   },
   "github": {
     "username": "pranaykhodade1922-dot",
@@ -48,18 +47,66 @@
     }
   ],
   "techStack": [
-    { "name": "HTML", "icon": "html5", "category": "Markup" },
-    { "name": "CSS", "icon": "css", "category": "Styling" },
-    { "name": "JavaScript", "icon": "javascript", "category": "Language" },
-    { "name": "TypeScript", "icon": "typescript", "category": "Language" },
-    { "name": "React", "icon": "react", "category": "Frontend" },
-    { "name": "Node.js", "icon": "nodedotjs", "category": "Runtime" },
-    { "name": "Python", "icon": "python", "category": "AI / Backend" },
-    { "name": "Firebase", "icon": "firebase", "category": "Platform" },
-    { "name": "Firestore", "icon": "firestore", "category": "Database" },
-    { "name": "Git", "icon": "git", "category": "VCS" },
-    { "name": "GitHub", "icon": "github", "category": "Collaboration" },
-    { "name": "REST APIs", "icon": "restapi", "category": "Architecture" }
+    {
+      "name": "C++",
+      "icon": "cplusplus",
+      "category": "DSA / Language"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript",
+      "category": "Language"
+    },
+    {
+      "name": "React",
+      "icon": "react",
+      "category": "Frontend"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs",
+      "category": "Frontend"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs",
+      "category": "Backend"
+    },
+    {
+      "name": "Python",
+      "icon": "python",
+      "category": "Language"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi",
+      "category": "Backend / AI"
+    },
+    {
+      "name": "Supabase",
+      "icon": "supabase",
+      "category": "Database / Auth"
+    },
+    {
+      "name": "Firebase",
+      "icon": "firebase",
+      "category": "Platform"
+    },
+    {
+      "name": "SQLite",
+      "icon": "sqlite",
+      "category": "Database"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "tailwindcss",
+      "category": "Styling"
+    },
+    {
+      "name": "Git & GitHub",
+      "icon": "github",
+      "category": "Collaboration"
+    }
   ],
   "projects": [
     {
@@ -67,44 +114,82 @@
       "index": "01",
       "name": "Vyapaar Saathi",
       "badge": "Paytm AI Hackathon",
-      "description": "Voice-first AI financial teammate for small merchants with a 7-stage approved loop and integer-paise math.",
-      "tech": ["python", "nodedotjs", "restapi"],
-      "techLabels": ["Python", "Node.js", "REST APIs"],
-      "link": "https://github.com/pranaykhodade1922-dot",
-      "linkLabel": "Hackathon Build · Profile"
+      "description": "Voice-first AI financial teammate for small merchants, built around an approval-first workflow and precise money calculations.",
+      "tech": [
+        "typescript",
+        "react",
+        "nodedotjs",
+        "sqlite"
+      ],
+      "techLabels": [
+        "TypeScript",
+        "React",
+        "Express",
+        "SQLite"
+      ],
+      "link": "https://github.com/pranaykhodade1922-dot/Vyapaar-Saathi",
+      "linkLabel": "PRIVATE BUILD · DETAILS ON REQUEST"
     },
     {
       "slug": "trustguard",
       "index": "02",
       "name": "TrustGuard AI",
       "badge": "AI Security",
-      "description": "Pre-send security checkpoint detecting PII and social-engineering risk with safe redactions and audit logs.",
-      "tech": ["react", "nodedotjs", "supabase"],
-      "techLabels": ["React", "Node.js", "Supabase"],
+      "description": "Pre-send security and privacy checkpoint that detects PII and social-engineering risks.",
+      "tech": [
+        "react",
+        "nodedotjs",
+        "supabase"
+      ],
+      "techLabels": [
+        "React",
+        "Node.js",
+        "Supabase"
+      ],
       "link": "https://github.com/pranaykhodade1922-dot/TrustGuard",
-      "linkLabel": "github.com/pranaykhodade1922-dot/TrustGuard"
+      "linkLabel": "PUBLIC REPOSITORY · LIVE DEMO"
     },
     {
       "slug": "razorguard",
       "index": "03",
       "name": "RazorGuard-AI",
       "badge": "Razorpay Buildathon",
-      "description": "Collusion & payment fraud intelligence platform combining graph topology, rules, and explainable ML.",
-      "tech": ["python", "react", "firebase"],
-      "techLabels": ["Python", "React", "Firebase"],
+      "description": "Merchant-customer collusion and payment-fraud intelligence using graph analysis, rules, and explainable ML.",
+      "tech": [
+        "python",
+        "fastapi",
+        "react",
+        "firebase"
+      ],
+      "techLabels": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Firebase"
+      ],
       "link": "https://github.com/pranaykhodade1922-dot/RazorGuard-AI-Merchant-Customer-Collusion-Detector",
-      "linkLabel": "github.com/.../RazorGuard-AI"
+      "linkLabel": "PUBLIC REPOSITORY"
     },
     {
       "slug": "campuskhulasa",
       "index": "04",
       "name": "CampusKhulasa",
       "badge": "Live Platform",
-      "description": "Verified student transparency platform connecting prospective families and students for 1-on-1 campus conversations.",
-      "tech": ["react", "tailwindcss", "vercel"],
-      "techLabels": ["React", "Tailwind", "Vercel"],
-      "link": "https://campuskhulasa-waitlist.vercel.app/",
-      "linkLabel": "campuskhulasa-waitlist.vercel.app"
+      "description": "Student transparency platform connecting prospective families with current students for one-to-one campus conversations.",
+      "tech": [
+        "nextdotjs",
+        "typescript",
+        "supabase",
+        "tailwindcss"
+      ],
+      "techLabels": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "Tailwind"
+      ],
+      "link": "https://campuskhulasa.vercel.app/",
+      "linkLabel": "LIVE PLATFORM"
     }
   ],
   "socials": [
@@ -121,13 +206,6 @@
       "handle": "in/pranay-khodade",
       "url": "https://linkedin.com/in/pranay-khodade/",
       "icon": "linkedin"
-    },
-    {
-      "slug": "instagram",
-      "name": "Instagram",
-      "handle": "@_official_pranay_45_",
-      "url": "https://www.instagram.com/_official_pranay_45_/",
-      "icon": "instagram"
     },
     {
       "slug": "email",
@@ -150,7 +228,15 @@
       "muted": "#94A3B8",
       "subtle": "#475569",
       "pixelEmpty": "#11223A",
-      "blues": ["#172554", "#1E40AF", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#BFDBFE"]
+      "blues": [
+        "#172554",
+        "#1E40AF",
+        "#2563EB",
+        "#3B82F6",
+        "#60A5FA",
+        "#93C5FD",
+        "#BFDBFE"
+      ]
     },
     "light": {
       "bg": "#F8FAFC",
@@ -164,7 +250,15 @@
       "muted": "#475569",
       "subtle": "#64748B",
       "pixelEmpty": "#E2E8F0",
-      "blues": ["#1E3A8A", "#1D4ED8", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#BFDBFE"]
+      "blues": [
+        "#1E3A8A",
+        "#1D4ED8",
+        "#2563EB",
+        "#3B82F6",
+        "#60A5FA",
+        "#93C5FD",
+        "#BFDBFE"
+      ]
     }
   }
 }
