@@ -37,7 +37,7 @@ async function runValidation() {
 
   // 2. Verify all README asset references exist & have dark/light pairs
   const assetRefs = Array.from(readme.matchAll(/(?:src|srcset)="(assets\/[^"]+)"/g), (m) => m[1]);
-  const uniqueAssets = [...new Set(assetRefs)];
+  const uniqueAssets = [...new Set(assetRefs)].filter((rel) => rel.toLowerCase().endsWith(".svg"));
   check(uniqueAssets.length >= 12, `README references ${uniqueAssets.length} visual assets`, `Expected at least 12 visual assets, got ${uniqueAssets.length}`);
 
   const allExpectedSvgs = new Set(uniqueAssets);
@@ -111,14 +111,14 @@ async function runValidation() {
   // 7. Verify the new portfolio section order.
   const markers = [
     'assets/portfolio-hero-dark.svg',
-    '## About',
+    '## 01 / About',
     'assets/portfolio-journey-dark.svg',
-    '## Selected Work',
+    '## 02 / Selected Work',
     'assets/portfolio-project-campuskhulasa-dark.svg',
-    '## Open-Source Engineering',
-    '## Technology Toolkit',
-    '## GitHub Activity',
-    '## Let\'s Connect',
+    '## 03 / Open-Source Engineering',
+    '## 04 / Technology',
+    '## 05 / GitHub Activity',
+    '## 06 / Connect',
     'assets/portfolio-footer-dark.svg',
   ];
   let lastIdx = -1;
