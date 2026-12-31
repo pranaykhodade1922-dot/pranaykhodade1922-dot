@@ -75,7 +75,7 @@ async function runValidation() {
     'Stale CampusKhulasa waitlist reference remains in README'
   );
 
-  // 3. Verify animated natural-color portrait uses embedded real photo & 24x24 dense mask reveal
+  // 4. Verify animated natural-color portrait uses embedded real photo & 16x16 optimized mask reveal
   const portraitSvg = await fs.readFile(path.join(ROOT_DIR, 'assets/pixel-portrait.svg'), 'utf8');
   const maskTileCount = (portraitSvg.match(/class="pm-t /g) || []).length;
   check(
@@ -86,7 +86,7 @@ async function runValidation() {
     `Portrait validation failed (hasPhoto=${portraitSvg.includes('data:image/jpeg;base64,')}, maskTiles=${maskTileCount})`
   );
 
-  // 4. Verify data.json auth/staleness metadata & language 100-square rule
+  // 5. Verify data.json auth/staleness metadata & language 100-square rule
   check(
     ['authenticated', 'unauthenticated', 'invalid_token'].includes(data.authMode),
     `Valid authMode recorded: ${data.authMode}`,
@@ -100,14 +100,14 @@ async function runValidation() {
     passes.push('Language data empty (rate-limited fallback rendered cleanly as Unavailable)');
   }
 
-  // 5. Verify GitHub Actions workflow YAML
+  // 6. Verify GitHub Actions workflow YAML
   const wfPath = path.join(ROOT_DIR, '.github/workflows/profile-cards.yml');
   const wfRaw = await fs.readFile(wfPath, 'utf8');
   const wfParsed = parseYaml(wfRaw);
   check(Boolean(wfParsed?.on?.schedule && wfParsed?.jobs?.['update-cards']), 'Workflow YAML valid with daily schedule', 'Invalid profile-cards.yml structure');
   check(!/ghp_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+/.test(wfRaw), 'No hardcoded tokens in workflow', 'Potential hardcoded token detected in workflow');
 
-  // 6. Verify README section order A -> I
+  // 7. Verify README section order A -> I
   const markers = [
     'assets/header-dark.svg',
     'assets/about-timeline-dark.svg',
