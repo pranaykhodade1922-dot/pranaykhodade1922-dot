@@ -61,6 +61,20 @@ async function runValidation() {
     check(Boolean(buf && buf.length > 0), `Rasterizable SVG: ${rel} (${(Buffer.byteLength(raw) / 1024).toFixed(1)} KB)`, `Failed to rasterize ${rel}`);
   }
 
+  // 3. Verify generated hero assets stay within a practical size budget.
+  const heroStat = await fs.stat(path.join(ROOT_DIR, 'assets/header-dark.svg')).catch(() => null);
+  check(
+    Boolean(heroStat && heroStat.size <= 90 * 1024),
+    heroStat ? `Hero SVG size within 90 KB budget (${(heroStat.size / 1024).toFixed(1)} KB)` : 'Hero SVG size unavailable',
+    heroStat ? `Hero SVG exceeds 90 KB budget (${(heroStat.size / 1024).toFixed(1)} KB)` : 'Missing generated hero SVG'
+  );
+  check(
+    !readme.includes('campuskhulasa-waitlist.vercel.app') &&
+      !readme.includes('live waitlist'),
+    'README contains no stale CampusKhulasa waitlist references',
+    'Stale CampusKhulasa waitlist reference remains in README'
+  );
+
   // 3. Verify animated natural-color portrait uses embedded real photo & 24x24 dense mask reveal
   const portraitSvg = await fs.readFile(path.join(ROOT_DIR, 'assets/pixel-portrait.svg'), 'utf8');
   const maskTileCount = (portraitSvg.match(/class="pm-t /g) || []).length;
